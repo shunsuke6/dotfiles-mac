@@ -1,8 +1,16 @@
 #!/usr/bin/env bash
 
-set -euo pipefail
+set -Eeuo pipefail
 
 ESC=$(printf '\033')
+
+handle_error() {
+  local exit_code=$?
+  printf "${ESC}[1;31m%s${ESC}[m\n" "***** mise failed at line $1: $2 (exit ${exit_code}). *****"
+  exit "${exit_code}"
+}
+trap 'handle_error "${LINENO}" "${BASH_COMMAND}"' ERR
+
 printf "${ESC}[1;36m%s${ESC}[m\n" '***** mise tools updating... *****'
 
 if ! command -v mise >/dev/null 2>&1; then
