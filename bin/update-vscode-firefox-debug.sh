@@ -31,7 +31,11 @@ fi
 
 (cd "${repo_dir}" &&
   git pull --ff-only &&
-  npm install &&
+  if [[ -f package-lock.json || -f npm-shrinkwrap.json ]]; then
+    npm ci
+  else
+    npm install
+  fi &&
   npm run build &&
   printf "${ESC}[1;32m%s${ESC}[m\n" '***** vscode-firefox-debug updated. *****.' &&
   exit 0) ||
