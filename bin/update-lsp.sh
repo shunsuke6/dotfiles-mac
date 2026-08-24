@@ -3,21 +3,9 @@
 set -euo pipefail
 
 script_dir="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd)"
+# shellcheck source=bin/_update-common.sh
+source "${script_dir}/_update-common.sh"
 
-failures=()
-
-run_update() {
-  local script_name=$1
-
-  if ! "${script_dir}/${script_name}"; then
-    failures+=("${script_name}")
-  fi
-}
-
-run_update update-lsp-jdtls.sh
-run_update update-lsp-lombok.sh
-
-if ((${#failures[@]} > 0)); then
-  printf 'The following updates failed: %s\n' "${failures[*]}" >&2
-  exit 1
-fi
+run_updates "${script_dir}" \
+  update-lsp-jdtls.sh \
+  update-lsp-lombok.sh

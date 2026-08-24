@@ -3,24 +3,12 @@
 set -euo pipefail
 
 script_dir="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd)"
+# shellcheck source=bin/_update-common.sh
+source "${script_dir}/_update-common.sh"
 
-failures=()
-
-run_update() {
-  local script_name=$1
-
-  if ! "${script_dir}/${script_name}"; then
-    failures+=("${script_name}")
-  fi
-}
-
-run_update update-mise.sh
-run_update update-ghcup.sh
-run_update update-rustup.sh
-run_update update-vscode.sh
-run_update update-lsp.sh
-
-if ((${#failures[@]} > 0)); then
-  printf 'The following updates failed: %s\n' "${failures[*]}" >&2
-  exit 1
-fi
+run_updates "${script_dir}" \
+  update-mise.sh \
+  update-ghcup.sh \
+  update-rustup.sh \
+  update-vscode.sh \
+  update-lsp.sh

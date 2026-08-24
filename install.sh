@@ -94,6 +94,7 @@ dotfiles_or_dirs=(
 	.config/nvim/ftplugin
 	.config/ranger
 	.config/alacritty/alacritty.toml
+	bin/_update-common.sh
 	bin/update-devtools.sh
 	bin/update-ghcup.sh
 	bin/update-java-debug.sh
