@@ -203,8 +203,8 @@ mods = "Control|Shift"
 
 [window]
 opacity = 0.95
-
-[keyboard]
+# Send Esc-prefixed sequences for Option so Meta keybindings reach the shell.
+option_as_alt = "Both"
 
 [terminal.shell]
 program = "/bin/zsh"
