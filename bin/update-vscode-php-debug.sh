@@ -8,24 +8,32 @@ if ! command -v npm 1>/dev/null 2>&1; then
   exit 1
 fi
 
-if [[ ! -d $HOME/dev/vscode ]]; then
-  mkdir -p ~/dev/vscode ||
+repo_root="${HOME}/dev/vscode"
+repo_dir="${repo_root}/vscode-php-debug"
+repo_url=https://github.com/xdebug/vscode-php-debug.git
+
+if [[ ! -d ${repo_root} ]]; then
+  mkdir -p "${repo_root}" ||
     (printf "${ESC}[1;31m%s${ESC}[m\n" '***** ~/dev/vscode could NOT be created. *****' &&
       exit 2)
 fi
 
-if [[ ! -d $HOME/dev/vscode/vscode-php-debug ]]; then
-  (cd ~/dev/vscode &&
-    git clone https://github.com/xdebug/vscode-php-debug.git) ||
+if [[ ! -e ${repo_dir} ]]; then
+  git clone "${repo_url}" "${repo_dir}" ||
     (printf "${ESC}[1;31m%s${ESC}[m\n" '***** git repository could NOT be cloned. *****' &&
       exit 3)
 fi
 
-(cd ~/dev/vscode/vscode-php-debug &&
-  git pull &&
+if [[ ! -d ${repo_dir}/.git ]] || [[ $(git -C "${repo_dir}" remote get-url origin) != "${repo_url}" ]]; then
+  printf "${ESC}[1;31m%s${ESC}[m\n" '***** vscode-php-debug is NOT the expected git repository. *****'
+  exit 4
+fi
+
+(cd "${repo_dir}" &&
+  git pull --ff-only &&
   npm install &&
   npm run build &&
   printf "${ESC}[1;32m%s${ESC}[m\n" '***** vscode-php-debug updated. *****.' &&
   exit 0) ||
   (printf "${ESC}[1;31m%s${ESC}[m\n" '***** vscode-php-debug update failed. *****' &&
-    exit 4)
+    exit 5)
