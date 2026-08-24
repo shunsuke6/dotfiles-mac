@@ -11,12 +11,16 @@ handle_error() {
 }
 trap 'handle_error "${LINENO}" "${BASH_COMMAND}"' ERR
 
+require_command() {
+  if ! command -v "$1" >/dev/null 2>&1; then
+    printf "${ESC}[1;31m%s${ESC}[m\n" "***** $1 NOT installed. *****"
+    exit 127
+  fi
+}
+
 printf "${ESC}[1;36m%s${ESC}[m\n" '***** rustup updating... *****'
 
-if ! command -v rustup 1>/dev/null 2>&1; then
-  printf "${ESC}[1;31m%s${ESC}[m\n" '***** rustup NOT installed. *****'
-  exit 1
-fi
+require_command rustup
 
 rustup self update
 rustup update

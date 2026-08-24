@@ -11,12 +11,16 @@ handle_error() {
 }
 trap 'handle_error "${LINENO}" "${BASH_COMMAND}"' ERR
 
+require_command() {
+  if ! command -v "$1" >/dev/null 2>&1; then
+    printf "${ESC}[1;31m%s${ESC}[m\n" "***** $1 NOT installed. *****"
+    exit 127
+  fi
+}
+
 printf "${ESC}[1;36m%s${ESC}[m\n" '***** mise tools updating... *****'
 
-if ! command -v mise >/dev/null 2>&1; then
-  printf "${ESC}[1;31m%s${ESC}[m\n" '***** mise NOT installed. *****' >&2
-  exit 1
-fi
+require_command mise
 
 mise self-update -y
 mise install
