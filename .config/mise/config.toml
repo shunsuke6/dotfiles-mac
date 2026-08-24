@@ -113,3 +113,6 @@ package_manager = "bun"
 
 [settings.python]
 compile = false
+
+[settings.github]
+credential_command = 'gh auth token --hostname "$MISE_CREDENTIAL_HOST"'
