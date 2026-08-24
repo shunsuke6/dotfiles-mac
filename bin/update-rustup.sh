@@ -24,6 +24,8 @@ require_command rustup
 
 rustup self update
 rustup update
-rustup completions zsh >~/.zfunc/_rustup
+completion_dir="${HOME}/.zfunc"
+mkdir -p "${completion_dir}"
+rustup completions zsh >"${completion_dir}/_rustup"
 
 printf "${ESC}[1;32m%s${ESC}[m\n" '***** rustup updated. *****.'
