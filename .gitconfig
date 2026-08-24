@@ -84,10 +84,19 @@
     s = status
     ss = status -s
     d = diff
+    dc = diff --cached
     l = log --oneline -10
     ll = log --oneline -20
     lll = log --oneline -30
     last = log -1 HEAD
+    lp = log --pretty=format:'%C(yellow)%h%Creset %C(cyan)%ad%Creset %C(green)%an%Creset %C(auto)%d%Creset %s' --date=short
+    lgs = log --oneline --stat
+    lgn = log --oneline --name-status
+    lg = log --oneline --graph --decorate
+    lga = log --oneline --graph --decorate --all
+    lgf = log --pretty=fuller
+    today = log --since=midnight --oneline
+    who = log --pretty=format:'%h %ad %an %s' --date=short
     root = rev-parse --show-toplevel
 
     # Branches
