@@ -40,6 +40,8 @@ brew "gemini-cli"
 brew "gh"
 # Distributed revision control system
 brew "git"
+# Git extension for versioning large files
+brew "git-lfs"
 # Audit git repos for secrets
 brew "gitleaks"
 # GNU Privacy Guard (OpenPGP)
