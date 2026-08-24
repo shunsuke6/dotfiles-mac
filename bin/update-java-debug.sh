@@ -6,14 +6,14 @@ ESC=$(printf '\033')
 
 handle_error() {
   local exit_code=$?
-  printf "${ESC}[1;31m%s${ESC}[m\n" "***** java-debug failed at line $1: $2 (exit ${exit_code}). *****"
+  printf "${ESC}[1;31m%s${ESC}[m\n" "***** java-debug failed at line $1: $2 (exit ${exit_code}). *****" >&2
   exit "${exit_code}"
 }
 trap 'handle_error "${LINENO}" "${BASH_COMMAND}"' ERR
 
 require_command() {
   if ! command -v "$1" >/dev/null 2>&1; then
-    printf "${ESC}[1;31m%s${ESC}[m\n" "***** $1 NOT installed. *****"
+    printf "${ESC}[1;31m%s${ESC}[m\n" "***** $1 NOT installed. *****" >&2
     exit 127
   fi
 }
@@ -37,7 +37,7 @@ fi
 
 origin_url=$(git -C "${repo_dir}" remote get-url origin 2>/dev/null || true)
 if [[ ! -d ${repo_dir}/.git || ${origin_url} != "${repo_url}" ]]; then
-  printf "${ESC}[1;31m%s${ESC}[m\n" '***** java-debug is NOT the expected git repository. *****'
+  printf "${ESC}[1;31m%s${ESC}[m\n" '***** java-debug is NOT the expected git repository. *****' >&2
   exit 3
 fi
 
