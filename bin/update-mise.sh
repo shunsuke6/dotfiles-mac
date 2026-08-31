@@ -13,10 +13,14 @@ mise self-update -y
 mise install
 mise upgrade
 
+ensure_directory "${HOME}/.zfunc"
+
 if command -v uv >/dev/null 2>&1; then
-  ensure_directory "${HOME}/.zfunc"
   uv_completion=$(uv generate-shell-completion zsh)
   printf '%s\n' "${uv_completion}" >"${HOME}/.zfunc/_uv"
 fi
+
+poetry_completion=$(mise exec -- poetry completions zsh)
+printf '%s\n' "${poetry_completion}" >"${HOME}/.zfunc/_poetry"
 
 log_success 'mise tools updated.'

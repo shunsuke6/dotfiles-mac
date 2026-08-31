@@ -52,6 +52,10 @@ export VISUAL=nvim
 export BEMENU_BACKEND=curses
 export BEMENU_OPTS='--scrollbar=autohide'
 
+if [[ -x "$HOME/.local/bin/mise" ]]; then
+    eval "$("$HOME/.local/bin/mise" activate zsh)"
+fi
+
 #######################################
 # Generics
 # colors
@@ -169,6 +173,3 @@ elif [[ -t 0 ]]; then
 fi
 
 [ -f ~/.fzf.zsh ] && source ~/.fzf.zsh
-if [[ -x "$HOME/.local/bin/mise" ]]; then
-    eval "$("$HOME/.local/bin/mise" activate zsh)"
-fi
