@@ -215,7 +215,7 @@ dap_lldb = function()
     local dap = require("dap")
     dap.adapters.lldb = {
         type = "executable",
-        command = "lldb-vscode",
+        command = "lldb",
         name = "lldb",
     }
     dap.configurations.cpp = {
